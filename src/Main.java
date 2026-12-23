@@ -1,29 +1,43 @@
-
-import java.util.Scanner;
+import model.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        List<Question> questions = new ArrayList<>();
 
-        QuestionLogique q1 = new QuestionLogique(
+        questions.add(new LogicQuestion(
             1,
-            "Quelle est la suite : 2, 4, 6, 8, ?",
-            "10",
+            "Quel est le prochain nombre : 2, 4, 8, 16, ?",
+            new String[]{"18", "24", "32", "64"},
+            "C",
+            "Facile",
             10
-        );
+        ));
 
-        q1.afficherQuestion();
-        System.out.print("Votre reponse : ");
-        String reponse = sc.nextLine();
+        questions.add(new MathQuestion(
+            2,
+            "Combien font 15 x 4 ?",
+            new String[]{"45", "50", "60", "75"},
+            "C",
+            "Facile",
+            10
+        ));
 
-        if (q1.verifierReponse(reponse)) {
-            System.out.println("Bonne reponse !");
-        } else {
-            System.out.println("fausse reponse !");
+        questions.add(new VisualQuestion(
+            3,
+            "O - X - O - X - O - ?",
+            new String[]{"O", "X", "Y", "Z"},
+            "B",
+            "Moyen",
+            20
+        ));
+
+        for (Question q : questions) {
+            q.displayQuestion();
+            System.out.println();
         }
-
-        sc.close();
     }
 }

@@ -1,7 +1,6 @@
 package model;
 
-public class Question {
-
+public abstract class Question {
 
     private int id;
     private String statement;
@@ -25,7 +24,6 @@ public class Question {
         this.points = points;
     }
 
-    // Getters
     public int getId() {
         return id;
     }
@@ -50,8 +48,9 @@ public class Question {
         return points;
     }
 
-    // Vérification de la réponse
     public boolean checkAnswer(String userAnswer) {
         return correctAnswer.equalsIgnoreCase(userAnswer);
     }
+
+    public abstract void displayQuestion();
 }
