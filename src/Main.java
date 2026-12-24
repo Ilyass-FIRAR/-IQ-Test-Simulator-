@@ -1,4 +1,5 @@
 import model.*;
+import service.QuizService;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,9 +36,33 @@ public class Main {
             20
         ));
 
-        for (Question q : questions) {
+        QuizService quiz = new QuizService();
+
+        System.out.println("Nombre de questions : "
+                + questions.size());
+
+        System.out.println("Score maximal : "
+                + quiz.calculateMaxScore(questions));
+
+        System.out.println("Questions logiques : "
+                + quiz.countByCategory(questions, "Logique"));
+
+        System.out.println("Points par categorie : "
+                + quiz.getPointsByCategory(questions));
+
+        System.out.println("\n=== QUESTIONS FACILES ===");
+
+        for (Question q : quiz.filterByDifficulty(
+                questions, "Facile")) {
             q.displayQuestion();
-            System.out.println();
+        }
+
+        System.out.println("\n=== TRI PAR POINTS ===");
+
+        for (Question q : quiz.sortByPoints(questions)) {
+            System.out.println(
+                q.getCategory() + " : " + q.getPoints()
+            );
         }
     }
 }
